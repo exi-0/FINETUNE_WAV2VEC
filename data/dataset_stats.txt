@@ -1,0 +1,9 @@
+==================================================
+DATASET STATISTICS
+==================================================
+Total samples           : 69160
+Total duration (hours)  : 119.88
+Average audio length    : 6.24 s
+Vocabulary size (words) : 88133
+Unique characters       : 118
+==================================================

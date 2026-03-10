@@ -1,0 +1,13 @@
+cd "C:\Users\Mukesh Kumar\OneDrive - Default Directory\Desktop\WORK_SPACE\FINE_TUNE_WAV2VEC\Fine_Tune_Maithili_ASR"
+
+pip install -r requirements.txt
+
+python scripts/parse_json.py --json_path "C:\Users\Mukesh Kumar\Downloads\IISc_SYSPINProject_Maithili_Male_Spk001_NHC\IISc_SYSPIN_Data\MALE_VOICE\IISc_SYSPINProject_Maithili_Male_Spk001_NHC_Transcripts.json" --audio_dir "C:\Users\Mukesh Kumar\OneDrive - Default Directory\Desktop\WORK_SPACE\Fine_Tune_Indic\data\MALE_VOICE\wav"
+
+python scripts/audio_preprocess.py --audio_dir "C:\Users\Mukesh Kumar\OneDrive - Default Directory\Desktop\WORK_SPACE\Fine_Tune_Indic\data\MALE_VOICE\wav" --output_dir data/audio
+
+python scripts/dataset_builder.py --transcript data/transcripts/transcript.txt --audio_dir data/audio
+
+python training/train_lora.py --config training/config.yaml
+
+python inference/transcribe.py "path\to\sample.wav" --checkpoint checkpoints/checkpoint_best

@@ -1,0 +1,68 @@
+# ============================================================
+# Training configuration for Maithili ASR fine-tuning
+# ============================================================
+
+# ----- Paths -----
+paths:
+  pretrained_checkpoint: "C:\\Users\\Mukesh Kumar\\Downloads\\indicw2v_large_pretrained.pt"
+  audio_dir: "data/audio"
+  train_csv: "data/train.csv"
+  val_csv: "data/val.csv"
+  test_csv: "data/test.csv"
+  output_dir: "checkpoints"
+  log_dir: "logs"
+
+# ----- Model -----
+model:
+  base_model: "ai4bharat/indicwav2vec-hindi"   # HF fallback if conversion used
+  vocab_size: null                              # set at runtime from tokenizer
+  freeze_feature_extractor: true
+
+# ----- LoRA / QLoRA -----
+lora:
+  enabled: true
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "v_proj"
+    - "k_proj"
+    - "out_proj"
+
+qlora:
+  enabled: false               # set true to enable 4-bit QLoRA (requires GPU)
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+  bnb_4bit_compute_dtype: "float16"
+
+# ----- Training -----
+training:
+  # For CPU-only training, keep epochs small.
+  # Increase gradually once you confirm things work.
+  epochs: 2
+  learning_rate: 3.0e-5
+  batch_size: 2
+  gradient_accumulation_steps: 8
+  warmup_steps: 500
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  save_strategy: "epoch"
+  evaluation_strategy: "epoch"
+  logging_steps: 10
+  fp16: false                  # disabled for CPU
+  dataloader_num_workers: 0
+  seed: 42
+
+  # Optional caps to speed up experiments on slow hardware.
+  # Set to a small number (e.g. 2000) to only train on a subset.
+  # Leave as null to use the full dataset.
+  max_train_samples: 2000
+  max_eval_samples: 500
+
+# ----- Audio -----
+audio:
+  sample_rate: 16000
+  max_duration_s: 20.0
+  min_duration_s: 0.5
